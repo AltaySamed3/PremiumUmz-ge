@@ -1,0 +1,36 @@
+# ==========================================================================
+# Premium Umzüge – Root .htaccess
+# Gilt für Apache/LiteSpeed-Webspace (IONOS, All-Inkl, Strato …)
+# ==========================================================================
+
+Options -Indexes
+
+# Sicherheits-Header
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
+
+# Kompression
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml
+</IfModule>
+
+# Caching statischer Assets
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+  ExpiresByType image/jpeg "access plus 6 months"
+  ExpiresByType image/png "access plus 6 months"
+  ExpiresByType image/svg+xml "access plus 6 months"
+  ExpiresByType video/mp4 "access plus 6 months"
+</IfModule>
+
+# Startseite als Standard
+DirectoryIndex index.html index.php
+
+# Fehler-Seite (optional)
+# ErrorDocument 404 /index.html

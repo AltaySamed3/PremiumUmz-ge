@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Angebot erstellen – Premium Umzüge & Transporte</title>
+<link rel="stylesheet" href="css/local.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <div class="top-brand">Premium Umzüge<span>Angebots-Programm</span></div>
+    <nav><span>Lokal · offline</span></nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="page-head">
+    <div>
+      <h1>Angebot erstellen</h1>
+      <p>Angebotsdaten eingeben und als PDF generieren – gleiches Design wie im Web-Formular.</p>
+    </div>
+  </div>
+
+  <div id="msg" class="alert" style="display:none"></div>
+
+  <form id="agForm" method="post" action="/app/lib/generate.php">
+    <div class="card ag-section">
+      <h2>Angebot</h2>
+      <div class="ag-grid-3">
+        <div class="ag-field"><label>Angebots-Nr. (optional, manuell)</label><input type="text" name="angebot_nr" placeholder="z. B. AG0320_15.12.2026"></div>
+        <div class="ag-field"><label>Datum</label><input type="text" name="datum"></div>
+        <div class="ag-field"><label>Gültig bis</label><input type="text" name="gueltig_bis"></div>
+      </div>
+      <div class="ag-grid" style="margin-top:12px">
+        <div class="ag-field"><label>Leistung</label><input type="text" name="leistung"></div>
+        <div class="ag-field"><label>Vorgangsnummer</label><input type="text" name="ref"></div>
+      </div>
+    </div>
+
+    <div class="card ag-section">
+      <h2>Strecke</h2>
+      <div class="ag-grid">
+        <div>
+          <div class="ag-field"><label>Beladestelle – Name</label><input type="text" name="belade_name"></div>
+          <div class="ag-field" style="margin-top:8px"><label>Beladestelle – Adresse</label><textarea name="belade_adresse"></textarea></div>
+          <div class="ag-grid-3" style="margin-top:8px">
+            <div class="ag-field"><label>Etage</label><input type="text" name="belade_etage"></div>
+            <div class="ag-field"><label>Laufweg</label><input type="text" name="belade_laufweg"></div>
+            <div class="ag-field"><label>Halteverbot</label><input type="text" name="belade_halteverbot"></div>
+          </div>
+        </div>
+        <div>
+          <div class="ag-field"><label>Entladestelle – Name</label><input type="text" name="entlade_name"></div>
+          <div class="ag-field" style="margin-top:8px"><label>Entladestelle – Adresse</label><textarea name="entlade_adresse"></textarea></div>
+          <div class="ag-grid-3" style="margin-top:8px">
+            <div class="ag-field"><label>Etage</label><input type="text" name="entlade_etage"></div>
+            <div class="ag-field"><label>Laufweg</label><input type="text" name="entlade_laufweg"></div>
+            <div class="ag-field"><label>Halteverbot</label><input type="text" name="entlade_halteverbot"></div>
+          </div>
+        </div>
+      </div>
+      <div class="ag-grid" style="margin-top:12px">
+        <div class="ag-field"><label>Entfernung (km)</label><input type="text" name="entfernung_km"></div>
+        <div class="ag-field"><label>Volumen (m³)</label><input type="text" name="volumen_m3"></div>
+      </div>
+    </div>
+
+    <div class="card ag-section">
+      <h2>Kontaktdaten des Kunden</h2>
+      <div class="ag-grid-3">
+        <div class="ag-field"><label>Name</label><input type="text" name="kunde_name"></div>
+        <div class="ag-field"><label>Telefon</label><input type="text" name="kunde_telefon"></div>
+        <div class="ag-field"><label>E-Mail</label><input type="text" name="kunde_email"></div>
+      </div>
+    </div>
+
+    <div class="card ag-section">
+      <h2>Termine / Leistungen</h2>
+      <div class="ag-grid">
+        <div class="ag-field"><label>Beladen am</label><input type="text" name="termin_beladen" placeholder="z. B. 03.04.2026, 07:30"></div>
+        <div class="ag-field"><label>Entladen am</label><input type="text" name="termin_entladen" placeholder="z. B. 04.04.2026"></div>
+      </div>
+      <div class="ag-grid" style="margin-top:10px">
+        <div class="ag-field"><label>Abbau Möbel</label><select name="abbau_moebel"><option>enthalten</option><option>nicht enthalten</option></select></div>
+        <div class="ag-field"><label>Aufbau Möbel</label><select name="aufbau_moebel"><option>enthalten</option><option>nicht enthalten</option></select></div>
+        <div class="ag-field"><label>Abbau Küche</label><select name="abbau_kueche"><option>enthalten</option><option>nicht enthalten</option></select></div>
+        <div class="ag-field"><label>Aufbau Küche</label><select name="aufbau_kueche"><option>enthalten</option><option>nicht enthalten</option></select></div>
+        <div class="ag-field"><label>Einpacken</label><select name="einpacken"><option>enthalten</option><option>nicht enthalten</option></select></div>
+        <div class="ag-field"><label>Auspacken</label><select name="auspacken"><option>enthalten</option><option>nicht enthalten</option></select></div>
+      </div>
+    </div>
+
+    <div class="card ag-section">
+      <h2>Packmittel</h2>
+      <div class="ag-grid-3" id="packFields"></div>
+    </div>
+
+    <div class="card ag-section">
+      <h2>Leistungsvereinbarung</h2>
+      <div class="ag-field"><label>Text</label><textarea name="leistung_text" style="min-height:130px;"></textarea></div>
+      <div class="ag-field" style="margin-top:10px">
+        <label>Nebenleistungen (eine Zeile pro Eintrag)</label>
+        <textarea name="nebenleistungen" placeholder="z. B. Fachmännisches Verpacken der Möbel&#10;Aufstellen der Möbel"></textarea>
+      </div>
+    </div>
+
+    <div class="card ag-section">
+      <h2>Preis</h2>
+      <div class="ag-price">
+        <div class="ag-field"><label>Nettosumme (€)</label><input type="text" name="netto"></div>
+        <div class="ag-field"><label>MwSt-Satz (%)</label><input type="text" name="mwst_satz"></div>
+        <div class="ag-field"><label>Summe</label><div class="ag-total" id="sumDisplay">0,00 €</div></div>
+      </div>
+      <div class="ag-grid" style="margin-top:10px">
+        <div class="ag-field"><label>Beförderung (Text)</label><input type="text" name="befoerderung"></div>
+        <div class="ag-field"><label>Versicherung</label><input type="text" name="versicherung"></div>
+      </div>
+      <div class="ag-field" style="margin-top:10px"><label>Zahlungsbedingungen</label><textarea name="zahlungsbedingungen"></textarea></div>
+      <div class="ag-field" style="margin-top:10px"><label>Zusatzhinweis / AGB-Verweis</label><input type="text" name="zusatz_hinweis"></div>
+    </div>
+
+    <div class="card ag-section">
+      <h2>Fußzeile / Bank</h2>
+      <div class="ag-grid">
+        <div class="ag-field"><label>Steuernummer</label><input type="text" name="steuernummer"></div>
+        <div class="ag-field"><label>Website</label><input type="text" name="firma_website"></div>
+      </div>
+      <div class="ag-grid-3" style="margin-top:10px">
+        <div class="ag-field"><label>Kontoinhaber</label><input type="text" name="bank_inhaber"></div>
+        <div class="ag-field"><label>Bank</label><input type="text" name="bank_name"></div>
+        <div class="ag-field"><label>BIC</label><input type="text" name="bic"></div>
+      </div>
+      <div class="ag-field" style="margin-top:10px"><label>IBAN</label><input type="text" name="iban"></div>
+    </div>
+
+    <div class="ag-actions">
+      <button type="submit" class="btn btn-primary" id="genBtn">PDF generieren</button>
+      <button type="button" class="btn" id="docxBtn">Word (.docx) herunterladen</button>
+    </div>
+  </form>
+</main>
+
+<script>
+(function () {
+  var form = document.getElementById('agForm');
+  var msg = document.getElementById('msg');
+  var packWrap = document.getElementById('packFields');
+  var sumDisplay = document.getElementById('sumDisplay');
+
+  function showMsg(text, ok) {
+    msg.style.display = 'block';
+    msg.className = 'alert ' + (ok ? 'alert-ok' : 'alert-error');
+    msg.textContent = text;
+  }
+
+  function fmtEuro(v) {
+    return (Math.round(v * 100) / 100).toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' €';
+  }
+
+  function updateSum() {
+    var netto = parseFloat((form.elements['netto'] ? form.elements['netto'].value : '').replace(',', '.'));
+    var satz = parseFloat((form.elements['mwst_satz'] ? form.elements['mwst_satz'].value : '').replace(',', '.'));
+    if (!isFinite(netto)) netto = 0;
+    if (!isFinite(satz)) satz = 0;
+    var summe = netto + netto * satz / 100;
+    sumDisplay.textContent = fmtEuro(summe);
+  }
+
+  // Felder aus Defaults befüllen
+  fetch('../lib/form_defaults.php')
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      Object.keys(d).forEach(function (k) {
+        if (k === 'packmittel' || k === 'nebenleistungen') return;
+        var el = form.elements[k];
+        if (el && d[k] !== undefined && d[k] !== null) el.value = d[k];
+      });
+      // Packmittel
+      packWrap.innerHTML = '';
+      var pack = d.packmittel || {};
+      Object.keys(pack).forEach(function (name) {
+        var f = document.createElement('div');
+        f.className = 'ag-field';
+        var lbl = document.createElement('label');
+        lbl.textContent = name + ' (Menge / „enthalten")';
+        var inp = document.createElement('input');
+        inp.type = 'text';
+        inp.name = 'packmittel[' + name + ']';
+        inp.value = pack[name] || '';
+        f.appendChild(lbl); f.appendChild(inp);
+        packWrap.appendChild(f);
+      });
+      // Nebenleistungen (Zeilen)
+      var nl = form.elements['nebenleistungen'];
+      if (nl && Array.isArray(d.nebenleistungen)) {
+        nl.value = d.nebenleistungen.join('\n');
+      }
+      updateSum();
+    })
+    .catch(function () { /* Defaults optional */ });
+
+  if (form.elements['netto']) form.elements['netto'].addEventListener('input', updateSum);
+  if (form.elements['mwst_satz']) form.elements['mwst_satz'].addEventListener('input', updateSum);
+
+  // Absenden → lokaler Generator (start.py handles /api/generate → php)
+  function collectPayload() {
+    var fd = new FormData(form);
+    var payload = {};
+    var pack = {};
+    fd.forEach(function (v, k) {
+      var m = k.match(/^packmittel\[(.*)\]$/);
+      if (m) { pack[m[1]] = v; return; }
+      if (k === 'packmittel') return;
+      payload[k] = v;
+    });
+    payload.packmittel = pack;
+    if (typeof payload['nebenleistungen'] === 'string') {
+      payload.nebenleistungen = payload['nebenleistungen'].split(/\r?\n/).filter(function (l) { return l.trim() !== ''; });
+    }
+    return payload;
+  }
+
+  function generate(mode) {
+    var payload = collectPayload();
+    payload._mode = mode; // 'pdf' | 'docx'
+    return fetch('/api/generate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function (r) { return r.json(); });
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    showMsg('Bitte warten – PDF wird erstellt …', true);
+    generate('pdf').then(function (res) {
+      if (!res || !res.ok) {
+        showMsg((res && res.message) || 'Fehler beim Erstellen.', false);
+        return;
+      }
+      if (res.pdfUrl) {
+        showMsg('PDF erstellt: ' + res.pdfPath + (res.docxPath ? ' (Word: ' + res.docxPath + ')' : ''), true);
+        window.open(res.pdfUrl, '_blank');
+      } else {
+        showMsg('Word-Datei erstellt: ' + (res.docxPath || '') + '.\nPDF konnte nicht automatisch erstellt werden – bitte die .docx in Word/LibreOffice öffnen und als PDF speichern.', false);
+      }
+    }).catch(function (err) { showMsg('Fehler: ' + err, false); });
+  });
+
+  document.getElementById('docxBtn').addEventListener('click', function () {
+    showMsg('Bitte warten – Word-Datei wird erstellt …', true);
+    generate('docx').then(function (res) {
+      if (!res || !res.ok) {
+        showMsg((res && res.message) || 'Fehler.', false);
+        return;
+      }
+      showMsg('Word-Datei erstellt: ' + (res.docxPath || ''), true);
+      if (res.docxUrl) window.open(res.docxUrl, '_blank');
+    }).catch(function (err) { showMsg('Fehler: ' + err, false); });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,285 @@
+/* ==========================================================================
+   base.css — Design-Tokens, Reset, Typografie, Buttons, Grund-Utilities
+   ========================================================================== */
+
+/* Lokal gehostete Schriften (DSGVO-konform, kein Google-CDN zur Laufzeit) */
+@font-face {
+  font-family: 'Inter';
+  src: url('../fonts/inter-latin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Playfair Display';
+  src: url('../fonts/playfair-600-latin.woff2') format('woff2');
+  font-weight: 500 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Playfair Display';
+  src: url('../fonts/playfair-italic-600-latin.woff2') format('woff2');
+  font-weight: 500 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Design-Tokens (60-30-10 Farbpalette) */
+:root {
+  /* 60 % Grundflächen */
+  --bg-white: #FFFFFF;
+  --bg-stone: #F5F4F0;
+  --bg-ph: #ECEAE4;
+
+  /* 30 % Struktur & Text */
+  --anthracite: #1E2227;
+  --anthracite-soft: #2A2F36;
+  --text-main: #1E2227;
+  --text-body: #4F565E;
+  --text-muted: #6C737B;
+  --border: #E2E0D8;
+  --border-strong: #C9C6BC;
+  --border-dark: #333942;
+
+  /* 10 % Akzent */
+  --accent: #1652D8;
+  --accent-hover: #1140AD;
+  --accent-tint: rgba(22, 82, 216, 0.08);
+
+  /* Funktionsfarben */
+  --star-gold: #E5A00D;
+  --wa-green: #1D8F4E;
+  --wa-green-hover: #17753F;
+  --error-bg: #FDF2F2;
+  --error-border: #E8B4B4;
+  --error-text: #8F1D1D;
+
+  /* Typografie */
+  --font-serif: 'Playfair Display', Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-sans: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  /* Geometrie & Raster */
+  --radius: 4px;
+  --radius-sm: 3px;
+  --max-w: 1180px;
+}
+
+/* Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--text-main);
+  background-color: var(--bg-white);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img, video {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Layout-Utilities */
+.container {
+  width: 100%;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section {
+  padding: 92px 0;
+  scroll-margin-top: 76px;
+}
+
+.section-stone {
+  background-color: var(--bg-stone);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.section-dark {
+  background-color: var(--anthracite);
+  color: #F3F4F6;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Typografie */
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.section-label::before {
+  content: "";
+  display: inline-block;
+  width: 28px;
+  height: 1.5px;
+  background-color: var(--accent);
+  flex-shrink: 0;
+}
+
+.section-dark .section-label {
+  color: #A6B0BC;
+}
+
+/* Ruhiges Ampersand in Serifen-Überschriften und Logo (statt Playfair-&) */
+.amp {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 0.9em;
+  letter-spacing: 0.01em;
+  font-style: normal;
+}
+
+h1, h2 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--text-main);
+  text-wrap: balance;
+}
+
+.section-dark h2 {
+  color: #FFFFFF;
+}
+
+.section-title {
+  font-size: clamp(1.85rem, 3.1vw, 2.5rem);
+  line-height: 1.18;
+  margin-bottom: 16px;
+}
+
+.section-lead {
+  font-size: 1.03125rem;
+  color: var(--text-body);
+  max-width: 640px;
+  line-height: 1.7;
+}
+
+.section-lead-spaced {
+  margin-bottom: 36px;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 11px 22px;
+  border-radius: var(--radius);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  color: #FFFFFF;
+  border-color: var(--accent);
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.btn-outline {
+  background-color: var(--bg-white);
+  color: var(--text-main);
+  border-color: var(--border-strong);
+}
+
+.btn-outline:hover {
+  border-color: var(--anthracite);
+  background-color: var(--bg-stone);
+}
+
+.btn-wa-subtle {
+  background-color: var(--bg-white);
+  color: var(--text-main);
+  border-color: var(--border-strong);
+}
+
+.btn-wa-subtle svg {
+  color: var(--wa-green);
+  flex-shrink: 0;
+}
+
+.btn-wa-subtle:hover {
+  border-color: var(--wa-green);
+  color: var(--wa-green-hover);
+}
+
+.btn-wa-solid {
+  background-color: var(--wa-green);
+  color: #FFFFFF;
+  border-color: var(--wa-green);
+}
+
+.btn-wa-solid:hover {
+  background-color: var(--wa-green-hover);
+  border-color: var(--wa-green-hover);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* Responsive-Grundlagen */
+@media (max-width: 640px) {
+  .section {
+    padding: 68px 0;
+  }
+}

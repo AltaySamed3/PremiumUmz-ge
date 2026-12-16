@@ -1,0 +1,15 @@
+# Konfiguration & Datenbank nicht versionieren
+backend/config.php
+backend/data/*.sqlite
+backend/data/*.sqlite-wal
+backend/data/*.sqlite-shm
+backend/data/*.log
+backend/data/.setup-done
+
+# Systemdateien
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Alte Sicherung
+index.old.html
